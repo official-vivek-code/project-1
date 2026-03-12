@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel — Demo (MakeMyTrip-like)</title>
+  <style>
+    :root{--accent:#ff6b6b;--muted:#6b7280;--card:#ffffff;--bg:#f4f6fb}
+    *{box-sizing:border-box}body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);margin:0;color:#111}
+    header{background:linear-gradient(90deg,#0ea5a6 0%, #0891b2 100%);color:white;padding:18px 24px;position:sticky;top:0;z-index:40}
+    .nav{display:flex;align-items:center;gap:18px;max-width:1200px;margin:0 auto}
+    .logo{font-weight:700;font-size:20px;letter-spacing:0.3px}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{color:rgba(255,255,255,0.9);text-decoration:none;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:rgba(255,255,255,0.08)}
+    .actions{margin-left:auto;display:flex;gap:8px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.18);padding:8px 12px;border-radius:8px;color:white;cursor:pointer}
+    .hero{max-width:1200px;margin:20px auto;padding:22px}
+    .search-card{background:linear-gradient(180deg,#ffffff 0%, #f7fafc 100%);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,0.08);display:flex;gap:18px;align-items:flex-start}
+    .tabs{display:flex;gap:8px}
+    .tab{padding:8px 14px;border-radius:10px;background:transparent;border:1px solid transparent;cursor:pointer}
+    .tab.active{background:var(--accent);color:white}
+    .search-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1}
+    .field{background:var(--card);padding:10px;border-radius:10px;border:1px solid #e6edf3}
+    .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    .field input, .field select{width:100%;padding:8px;border:0;outline:none;font-size:15px}
+    .wide{grid-column:span 2}
+    .search-btn{background:var(--accent);color:white;border:none;padding:12px 18px;border-radius:10px;cursor:pointer;align-self:end}
+    /* content */
+    .container{max-width:1200px;margin:18px auto;padding:0 18px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:white;border-radius:12px;padding:14px;box-shadow:0 6px 16px rgba(16,24,40,0.06)}
+    .card h3{margin:6px 0 2px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .dest{display:flex;gap:10px;align-items:center}
+    .place{width:72px;height:72px;border-radius:10px;background:linear-gradient(135deg,#fef3c7,#fff1f2);display:flex;align-items:center;justify-content:center;font-weight:600}
+    footer{max-width:1200px;margin:24px auto;padding:18px;color:var(--muted);font-size:14px}
+    /* responsive */
+    @media (max-width:900px){.search-grid{grid-template-columns:repeat(2,1fr)}.wide{grid-column:span 2}.nav{padding:0 6px}.logo{font-size:18px}}
+    @media (max-width:560px){.search-card{flex-direction:column}.search-grid{grid-template-columns:1fr}.wide{grid-column:span 1}.actions{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">Travelio</div>
+      <nav>
+        <ul>
+          <li><a href="#">Flights</a></li>
+          <li><a href="#">Hotels</a></li>
+          <li><a href="#">Holidays</a></li>
+          <li><a href="#">Trains</a></li>
+        </ul>
+      </nav>
+      <div class="actions">
+        <button class="btn">Login</button>
+        <button class="btn">Support</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="search-card">
+      <div style="min-width:220px">
+        <div class="tabs">
+          <button class="tab active" data-type="flight">Flights</button>
+          <button class="tab" data-type="hotel">Hotels</button>
+          <button class="tab" data-type="holiday">Holidays</button>
+        </div>
+        <p style="margin-top:10px;color:var(--muted);font-size:13px">Search deals quickly — demo UI (vanilla HTML/CSS/JS)</p>
+      </div>
+
+      <form class="search-grid" id="searchForm">
+        <div class="field">
+          <label>From</label>
+          <input id="from" placeholder="e.g. Delhi" value="Delhi">
+        </div>
+        <div class="field">
+          <label>To</label>
+          <input id="to" placeholder="e.g. Mumbai" value="Mumbai">
+        </div>
+        <div class="field wide">
+          <label>Departure — Return</label>
+          <div style="display:flex;gap:8px">
+            <input id="depart" type="date">
+            <input id="return" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label>Travellers</label>
+          <select id="pax">
+            <option>1 Passenger</option>
+            <option>2 Passengers</option>
+            <option>3 Passengers</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Class</label>
+          <select id="class">
+            <option>Economy</option>
+            <option>Premium Economy</option>
+            <option>Business</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:end">
+          <button class="search-btn" type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 style="margin:6px 0">Popular Destinations</h2>
+    <div class="cards" id="destinations">
+      <div class="card">
+        <div class="dest">
+          <div class="place">DEL</div>
+          <div>
+            <h3>Delhi</h3>
+            <p>From ₹1,999 • 1 hr</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="dest">
+          <div class="place">BLR</div>
+          <div>
+            <h3>Bengaluru</h3>
+            <p>From ₹2,100 • 1.5 hr</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="dest">
+          <div class="place">MUM</div>
+          <div>
+            <h3>Mumbai</h3>
+            <p>From ₹1,500 • 1 hr</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="dest">
+          <div class="place">HYD</div>
+          <div>
+            <h3>Hyderabad</h3>
+            <p>From ₹1,800 • 1.25 hr</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:20px">Top Offers</h2>
+    <div class="cards">
+      <div class="card"><h3>Hotel Flash Sale</h3><p>Save up to 40% on selected hotels</p></div>
+      <div class="card"><h3>Weekend Getaways</h3><p>Short trips curated for the weekend</p></div>
+      <div class="card"><h3>International Offers</h3><p>Popular routes with discounted fares</p></div>
+    </div>
+  </main>
+
+  <footer>
+    © Demo travel site • This is a lightweight frontend demo built with HTML/CSS/JS. Not connected to any booking APIs.
+  </footer>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',e=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      // simple behaviour: change placeholder when hotels selected
+      const type = e.currentTarget.dataset.type;
+      const to = document.getElementById('to');
+      const from = document.getElementById('from');
+      if(type==='hotel'){
+        from.placeholder = 'City, Hotel or Area';
+        to.placeholder = 'Check-in — Check-out';
+      } else {
+        from.placeholder = 'e.g. Delhi';
+        to.placeholder = 'e.g. Mumbai';
+      }
+    }));
+
+    // Search handler (demo)
+    document.getElementById('searchForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const payload = {
+        type: document.querySelector('.tab.active').dataset.type,
+        from: document.getElementById('from').value,
+        to: document.getElementById('to').value,
+        depart: document.getElementById('depart').value,
+        ret: document.getElementById('return').value,
+        pax: document.getElementById('pax').value,
+        cls: document.getElementById('class').value
+      };
+      // show quick results panel
+      alert('Search (demo): ' + JSON.stringify(payload,null,2));
+    });
+
+    // Populate example dates
+    const today = new Date();
+    const y = today.getFullYear();
+    const m = String(today.getMonth()+1).padStart(2,'0');
+    const d = String(today.getDate()).padStart(2,'0');
+    document.getElementById('depart').value = `${y}-${m}-${d}`;
+    const retDate = new Date(today.getTime()+3*24*60*60*1000);
+    const ry = retDate.getFullYear();
+    const rm = String(retDate.getMonth()+1).padStart(2,'0');
+    const rd = String(retDate.getDate()).padStart(2,'0');
+    document.getElementById('return').value = `${ry}-${rm}-${rd}`;
+  </script>
+</body>
+</html>
